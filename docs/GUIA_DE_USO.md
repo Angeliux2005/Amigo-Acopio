@@ -22,15 +22,21 @@ En la primera tarjeta ("Datos del centro de acopio") se ingresan:
 - **c — Puestos de entrega activos**: cuántos puestos están funcionando en simultáneo (por
   ejemplo, voluntarios o ventanillas de entrega).
 
-### Escenarios de demanda (presets)
+### Escenarios de demanda (presets editables)
 
-En vez de adivinar el valor de λ, puedes usar un botón:
+En vez de adivinar el valor de λ, puedes usar un botón de preset. Por defecto vienen tres,
+guardados en la base de datos SQLite:
 
-- **Flujo normal**: operación estable, sin picos.
+- **Flujo normal**: operación estable, sin picos (multiplicador ×1).
 - **Réplica sísmica**: la demanda sube 1.5 veces (por ejemplo, tras una réplica que genera
   nuevas necesidades).
 - **Pico crítico**: la demanda sube 2.5 veces, representando las primeras 48 horas tras el
   evento, cuando la afluencia es máxima.
+
+Estos presets son completamente **editables**: puedes agregar tus propios escenarios de demanda
+(nombre + multiplicador de λ) con el formulario debajo de los botones, y eliminar cualquiera
+pasando el cursor sobre él y haciendo clic en la "×" que aparece. Como se guardan en la misma
+base de datos SQLite que los escenarios, tus presets personalizados persisten entre sesiones.
 
 ## 3. Cómo leer los resultados
 
@@ -66,15 +72,36 @@ La tabla muestra, para cada cantidad de puestos, el costo total esperado. La fil
 verde es la cantidad de puestos que minimiza ese costo total — ni muy pocos (colas largas) ni
 demasiados (desperdicio de recursos).
 
-## 6. Funcionalidades "Próximamente"
+## 6. Escenarios guardados (base de datos SQLite)
 
-Al final de la página verás dos tarjetas marcadas como **Próximamente**. Son funcionalidades que
-el equipo identificó como valiosas pero que quedan fuera del alcance de este MVP inicial:
+La sección "Escenarios guardados" te permite:
 
-- Modelar la capacidad física máxima del centro de acopio.
-- Guardar y comparar varios escenarios lado a lado.
+- **Guardar** la configuración actual (λ, μ, c, C1, C2) con un nombre y una nota opcional.
+- **Cargar** cualquier escenario guardado para volver a esa configuración con un clic.
+- **Comparar** hasta 3 escenarios a la vez marcando sus casillas: aparece una tabla con ρ, Ls y
+  Wq de cada uno, lado a lado.
+- **Eliminar** escenarios que ya no necesites.
 
-## 7. Sobre los datos
+Estos datos se guardan en una base de datos **SQLite real, compilada a WebAssembly**, que corre
+enteramente en tu navegador (no hay servidor ni internet involucrado). La base persiste
+automáticamente en el almacenamiento local del navegador, así que tus escenarios siguen ahí
+la próxima vez que abras la aplicación en el mismo navegador y computador.
+
+## 7. Reporte imprimible
+
+En la pestaña **"Reporte"** (arriba a la derecha) se genera una vista limpia, en blanco y negro,
+con el resumen del escenario actual: parámetros, resultados (Ls, Lq, Ws, Wq, ρ), la tabla de
+optimización de costos y una recomendación operativa en una sola oración. Usa el botón
+**"Imprimir / Exportar PDF"** (o `Ctrl+P` / `Cmd+P`) para imprimirlo o guardarlo como PDF —
+útil para anexar a la entrega escrita o mostrar en la defensa.
+
+## 8. Funcionalidades "Próximamente"
+
+Al final de la página verás una tarjeta marcada como **Próximamente**: modelar la capacidad
+física máxima del centro de acopio (modelo M/M/c/K). Es una funcionalidad que el equipo
+identificó como valiosa pero que queda fuera del alcance de esta primera versión del MVP.
+
+## 9. Sobre los datos
 
 Todos los valores por defecto son **datos simulados (dummy)**, construidos para ser
 técnicamente coherentes con un centro de acopio mediano en un escenario post-sísmico. No

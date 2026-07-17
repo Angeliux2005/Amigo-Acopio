@@ -15,13 +15,18 @@ function formatHours(hours: number): string {
 export function ResultsPanel({ metrics, recommendedC, currentC }: ResultsPanelProps) {
   if (!metrics.stable) {
     return (
-      <div className="rounded-xl border border-red-200 bg-red-50 p-5">
-        <h2 className="text-base font-semibold text-red-700">El sistema colapsa</h2>
-        <p className="mt-1 text-sm text-red-600">
+      <div className="rounded-2xl border border-red-500/30 bg-red-500/10 p-5 shadow-xl shadow-black/20">
+        <div className="flex items-center gap-2">
+          <span className="flex h-6 w-6 items-center justify-center rounded-md bg-red-500/20 text-xs font-bold text-red-400">
+            2
+          </span>
+          <h2 className="text-base font-semibold text-red-300">El sistema colapsa</h2>
+        </div>
+        <p className="mt-2 text-sm text-red-200/80">
           Con {currentC} puesto(s) activo(s), las llegadas superan la capacidad de atención
           (ρ ≥ 1). La cola crecería sin límite: familias esperando indefinidamente. Se necesitan
-          al menos <strong>{recommendedC}</strong> puesto(s) para estabilizar el sistema con un
-          margen de seguridad.
+          al menos <strong className="text-red-100">{recommendedC}</strong> puesto(s) para
+          estabilizar el sistema con un margen de seguridad.
         </p>
       </div>
     )
@@ -35,34 +40,39 @@ export function ResultsPanel({ metrics, recommendedC, currentC }: ResultsPanelPr
   ]
 
   return (
-    <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+    <div className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 shadow-xl shadow-black/20">
       <div className="flex items-center justify-between">
-        <h2 className="text-base font-semibold text-slate-800">Resultados del sistema</h2>
+        <div className="flex items-center gap-2">
+          <span className="flex h-6 w-6 items-center justify-center rounded-md bg-amber-400/15 text-xs font-bold text-amber-400">
+            2
+          </span>
+          <h2 className="text-base font-semibold text-white">Resultados del sistema</h2>
+        </div>
         <span
           className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
             metrics.rho < 0.7
-              ? 'bg-emerald-100 text-emerald-700'
+              ? 'bg-emerald-400/15 text-emerald-300'
               : metrics.rho < 0.85
-                ? 'bg-amber-100 text-amber-700'
-                : 'bg-red-100 text-red-700'
+                ? 'bg-amber-400/15 text-amber-300'
+                : 'bg-red-400/15 text-red-300'
           }`}
         >
-          Utilización ρ = {(metrics.rho * 100).toFixed(0)}%
+          ρ = {(metrics.rho * 100).toFixed(0)}%
         </span>
       </div>
 
       <div className="mt-4 grid grid-cols-2 gap-3">
         {cards.map((card) => (
-          <div key={card.sub} className="rounded-lg bg-slate-50 p-3">
-            <p className="text-xs text-slate-500">{card.label}</p>
-            <p className="mt-1 text-xl font-semibold text-slate-800">{card.value}</p>
-            <p className="text-xs text-slate-400">{card.sub}</p>
+          <div key={card.sub} className="rounded-xl border border-white/5 bg-black/20 p-3">
+            <p className="text-xs text-slate-400">{card.label}</p>
+            <p className="mt-1 text-2xl font-bold text-white">{card.value}</p>
+            <p className="text-xs text-slate-500">{card.sub}</p>
           </div>
         ))}
       </div>
 
       {currentC < recommendedC && (
-        <p className="mt-4 rounded-lg bg-amber-50 p-3 text-sm text-amber-700">
+        <p className="mt-4 rounded-lg border border-amber-400/20 bg-amber-400/10 p-3 text-sm text-amber-200">
           El sistema es estable, pero está cerca de saturarse. Se recomienda escalar a{' '}
           <strong>{recommendedC}</strong> puesto(s) para mantener la espera en un rango seguro
           ante fluctuaciones de demanda.

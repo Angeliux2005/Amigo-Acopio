@@ -13,9 +13,12 @@ Unidad II: Teoría de Colas.
 - React 19 + TypeScript
 - Vite
 - Tailwind CSS v4
+- **sql.js** (SQLite compilado a WebAssembly) para persistencia de escenarios
 - Vitest (pruebas del motor de cálculo)
 
-Sin backend: todo el motor de cálculo corre en el navegador (cliente).
+Sin backend: todo el motor de cálculo y la base de datos corren en el navegador (cliente). La
+base de datos SQLite vive en memoria mientras usas la app y se serializa a `localStorage` en
+cada cambio, por lo que persiste entre sesiones en el mismo navegador/máquina.
 
 ## Cómo correr el proyecto
 
@@ -42,9 +45,12 @@ pnpm build   # build de producción
 - Simulador de sensibilidad ante fluctuaciones de demanda.
 - Optimizador de costos (número óptimo de puestos de entrega según costo de operación vs.
   costo de espera).
-- Dos funcionalidades marcadas como "Próximamente" (capacidad finita del centro y comparador de
-  escenarios guardados) — se dejan visibles pero deshabilitadas, de forma transparente, para
-  reflejar el alcance real de un MVP.
+- **Escenarios guardados en SQLite** (`src/lib/db.ts`): guardar, cargar, eliminar y comparar
+  hasta 3 escenarios lado a lado.
+- **Reporte imprimible** (pestaña "Reporte"): vista lista para imprimir o exportar a PDF
+  (`Ctrl/Cmd+P`) con los parámetros, resultados y la tabla de costos del escenario actual.
+- Una funcionalidad marcada como "Próximamente" (capacidad finita del centro, M/M/c/K) — se deja
+  visible pero deshabilitada, de forma transparente, para reflejar el alcance real de un MVP.
 
 ## Documentación
 

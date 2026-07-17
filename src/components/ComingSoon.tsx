@@ -5,11 +5,11 @@ interface ComingSoonProps {
 
 export function ComingSoon({ title, description }: ComingSoonProps) {
   return (
-    <div className="relative overflow-hidden rounded-xl border border-dashed border-slate-300 bg-slate-50 p-5 opacity-70">
-      <span className="absolute right-3 top-3 rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-700">
+    <div className="relative overflow-hidden rounded-2xl border border-dashed border-white/15 bg-white/[0.02] p-5">
+      <span className="absolute right-4 top-4 rounded-full bg-white/10 px-2.5 py-0.5 text-xs font-semibold text-slate-300">
         Próximamente
       </span>
-      <h3 className="text-sm font-semibold text-slate-600">{title}</h3>
+      <h3 className="text-sm font-semibold text-slate-300">{title}</h3>
       <p className="mt-1 text-sm text-slate-500">{description}</p>
     </div>
   )

@@ -154,13 +154,25 @@ Estos valores no provienen de un centro de acopio real; son datos de prueba defi
 representar de forma razonable el comportamiento del sistema, tal como permite el enunciado del
 caso de estudio.
 
-## 9. Limitaciones conocidas (alcance del MVP)
+## 9. Persistencia de escenarios (SQLite en el navegador)
+
+Para permitir guardar, comparar y exportar escenarios sin backend, la aplicación embebe
+**SQLite compilado a WebAssembly** (paquete `sql.js`) directamente en el navegador:
+
+- La base de datos vive en memoria durante la sesión y se serializa (bytes → Base64) a
+  `localStorage` tras cada operación de escritura (`src/lib/db.ts`).
+- El esquema es una única tabla `scenarios` con las columnas `name`, `notes`, `lambda`, `mu`,
+  `c`, `c1`, `c2` y `created_at`.
+- No requiere servidor, conexión a internet, ni instalación adicional: es SQLite real, no un
+  simulacro, ejecutándose vía WebAssembly.
+
+## 10. Limitaciones conocidas (alcance del MVP)
 
 - No se modela capacidad física finita del centro (M/M/c/K) — queda marcado como
   "Próximamente".
 - No se modela prioridad en la cola (por ejemplo, triaje de casos urgentes) — el modelo asume
   FIFO puro.
-- No hay persistencia de escenarios entre sesiones (comparador de escenarios guardados,
-  "Próximamente").
+- La base de datos SQLite es local al navegador: no se sincroniza automáticamente entre
+  dispositivos (se usa exportar/importar JSON como mecanismo manual de traspaso).
 - Los tiempos de servicio y llegada se asumen exponenciales/Poisson; en un despliegue real se
   recomendaría contrastar con datos observados en campo.

@@ -1,4 +1,5 @@
 import initSqlJs, { type Database } from 'sql.js'
+import sqlWasmUrl from 'sql.js/dist/sql-wasm-browser.wasm?url'
 import type { QueueInputs } from './queueing'
 
 export interface Scenario {
@@ -14,6 +15,14 @@ export interface Scenario {
 }
 
 export type NewScenario = Omit<Scenario, 'id' | 'createdAt'>
+
+export interface DemandPreset {
+  id: number
+  label: string
+  multiplier: number
+}
+
+export type NewPreset = Omit<DemandPreset, 'id'>
 
 const DB_STORAGE_KEY = 'acopio-amigo-sqlite-db'
 
@@ -38,7 +47,7 @@ function persist(db: Database): void {
 async function getDb(): Promise<Database> {
   if (!dbPromise) {
     dbPromise = (async () => {
-      const SQL = await initSqlJs({ locateFile: (file) => `/${file}` })
+      const SQL = await initSqlJs({ locateFile: () => sqlWasmUrl })
       const existing = await loadPersistedBytes()
       const db = existing ? new SQL.Database(existing) : new SQL.Database()
       db.run(`
@@ -53,8 +62,19 @@ async function getDb(): Promise<Database> {
           c2 REAL NOT NULL,
           created_at TEXT NOT NULL DEFAULT (datetime('now'))
         );
+        CREATE TABLE IF NOT EXISTS presets (
+          id INTEGER PRIMARY KEY AUTOINCREMENT,
+          label TEXT NOT NULL,
+          multiplier REAL NOT NULL
+        );
       `)
-      if (!existing) persist(db)
+      if (!existing) {
+        db.run(
+          `INSERT INTO presets (label, multiplier) VALUES (?, ?), (?, ?), (?, ?);`,
+          ['Flujo normal', 1, 'Réplica sísmica', 1.5, 'Pico crítico', 2.5],
+        )
+        persist(db)
+      }
       return db
     })()
   }
@@ -106,32 +126,26 @@ export function scenarioToQueueInputs(scenario: Scenario): QueueInputs {
   return { lambda: scenario.lambda, mu: scenario.mu, c: scenario.c }
 }
 
-export function exportScenarios(scenarios: Scenario[]): string {
-  return JSON.stringify(scenarios, null, 2)
+export async function listPresets(): Promise<DemandPreset[]> {
+  const db = await getDb()
+  const result = db.exec('SELECT * FROM presets ORDER BY multiplier ASC;')
+  if (result.length === 0) return []
+  const { columns, values } = result[0]
+  return values.map((row) => {
+    const obj: Record<string, unknown> = {}
+    columns.forEach((col, i) => (obj[col] = row[i]))
+    return { id: obj.id as number, label: obj.label as string, multiplier: obj.multiplier as number }
+  })
 }
 
-export async function importScenarios(json: string): Promise<number> {
-  const parsed = JSON.parse(json) as Partial<Scenario>[]
-  let imported = 0
-  for (const item of parsed) {
-    if (
-      typeof item.name !== 'string' ||
-      typeof item.lambda !== 'number' ||
-      typeof item.mu !== 'number' ||
-      typeof item.c !== 'number'
-    ) {
-      continue
-    }
-    await saveScenario({
-      name: item.name,
-      notes: typeof item.notes === 'string' ? item.notes : '',
-      lambda: item.lambda,
-      mu: item.mu,
-      c: item.c,
-      c1: typeof item.c1 === 'number' ? item.c1 : 0,
-      c2: typeof item.c2 === 'number' ? item.c2 : 0,
-    })
-    imported++
-  }
-  return imported
+export async function savePreset(preset: NewPreset): Promise<void> {
+  const db = await getDb()
+  db.run('INSERT INTO presets (label, multiplier) VALUES (?, ?);', [preset.label, preset.multiplier])
+  persist(db)
+}
+
+export async function deletePreset(id: number): Promise<void> {
+  const db = await getDb()
+  db.run('DELETE FROM presets WHERE id = ?;', [id])
+  persist(db)
 }

@@ -38,5 +38,5 @@ export function useScenarios() {
     [refresh],
   )
 
-  return { scenarios, loading, error, save, remove }
+  return { scenarios, loading, error, save, remove, refresh }
 }
