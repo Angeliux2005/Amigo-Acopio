@@ -24,6 +24,13 @@ describe('calculateMetrics', () => {
     const rho = 5 / 8
     expect(metrics.ls).toBeCloseTo(rho / (1 - rho), 6)
   })
+
+  it('handles finite capacity M/M/c/K and reports blocking probability', () => {
+    const metrics = calculateMetrics({ lambda: 2, mu: 1, c: 1, K: 2 })
+    expect(metrics.pBlock).toBeGreaterThanOrEqual(0)
+    expect(metrics.ls).toBeLessThan(Infinity)
+    expect(metrics.wq).toBeLessThan(Infinity)
+  })
 })
 
 describe('recommendServers', () => {

@@ -68,6 +68,14 @@ export function ScenarioForm({
           onChange={(mu) => onChange({ ...inputs, mu })}
         />
 
+        <NumberField
+          label="K — Capacidad total del centro (0 = infinito)"
+          value={inputs.K ?? 0}
+          min={0}
+          step={1}
+          onChange={(K) => onChange({ ...inputs, K: K > 0 ? Math.floor(K) : undefined })}
+        />
+
         <label className="block text-sm sm:col-span-2">
           <span className="font-medium text-slate-200">c — Puestos de entrega activos (servidores)</span>
           <input
