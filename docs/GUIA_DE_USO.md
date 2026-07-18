@@ -38,7 +38,21 @@ Estos presets son completamente **editables**: puedes agregar tus propios escena
 pasando el cursor sobre él y haciendo clic en la "×" que aparece. Como se guardan en la misma
 base de datos SQLite que los escenarios, tus presets personalizados persisten entre sesiones.
 
-## 3. Cómo leer los resultados
+## 3. Prueba rápida paso a paso
+
+Si quieres probar la aplicación por primera vez, sigue este orden recomendado:
+
+1. **Abre la aplicación** en el navegador y deja los valores predeterminados de entrada.
+2. **Observa el panel de resultados**: verás el estado del sistema, la utilización ρ y los tiempos de espera.
+3. **Prueba un preset** como "Réplica sísmica" o "Pico crítico" para ver cómo cambian las colas y el tiempo de espera.
+4. **Cambia el número de puestos de entrega** con el slider para comparar si el sistema se estabiliza al aumentar la capacidad.
+5. **Revisa el simulador de sensibilidad** para ver cómo crece el tiempo de espera cuando la demanda sube.
+6. **Guarda un escenario** con un nombre y una nota breve si quieres compararlo luego con otros casos.
+7. **Abre la pestaña "Reporte"** y usa la opción de imprimir o exportar a PDF para preparar una entrega o una defensa.
+
+Este flujo permite comprobar de forma sencilla la lógica del modelo, la relación entre demanda y capacidad y la utilidad de la recomendación operativa.
+
+## 4. Cómo leer los resultados
 
 La tarjeta "Resultados del sistema" muestra:
 
@@ -53,14 +67,14 @@ La tarjeta "Resultados del sistema" muestra:
 Si la utilización es muy alta (barra roja / mensaje de colapso), la aplicación te dirá cuántos
 puestos adicionales necesitas para estabilizar el sistema.
 
-## 4. Simulador de sensibilidad
+## 5. Simulador de sensibilidad
 
 La sección "Sensibilidad ante la demanda" muestra, en un gráfico de barras, cómo aumentaría el
 tiempo de espera si la cantidad de llegadas por hora sigue subiendo, manteniendo la misma
 cantidad de puestos. Esto ayuda a **anticipar** qué pasaría si la situación empeora (por ejemplo,
 una réplica sísmica que duplica la afluencia), sin tener que esperar a que ocurra.
 
-## 5. Optimizador de recursos (costos)
+## 6. Optimizador de recursos (costos)
 
 Esta sección responde la pregunta: *"¿Cuántos puestos de entrega es lo más conveniente tener
 activos?"*. Se ingresan dos costos (ilustrativos, ajustables):
@@ -72,7 +86,7 @@ La tabla muestra, para cada cantidad de puestos, el costo total esperado. La fil
 verde es la cantidad de puestos que minimiza ese costo total — ni muy pocos (colas largas) ni
 demasiados (desperdicio de recursos).
 
-## 6. Escenarios guardados (base de datos SQLite)
+## 7. Escenarios guardados (base de datos SQLite)
 
 La sección "Escenarios guardados" te permite:
 
@@ -87,7 +101,7 @@ enteramente en tu navegador (no hay servidor ni internet involucrado). La base p
 automáticamente en el almacenamiento local del navegador, así que tus escenarios siguen ahí
 la próxima vez que abras la aplicación en el mismo navegador y computador.
 
-## 7. Reporte imprimible
+## 8. Reporte imprimible
 
 En la pestaña **"Reporte"** (arriba a la derecha) se genera una vista limpia, en blanco y negro,
 con el resumen del escenario actual: parámetros, resultados (Ls, Lq, Ws, Wq, ρ), la tabla de
@@ -95,13 +109,13 @@ optimización de costos y una recomendación operativa en una sola oración. Usa
 **"Imprimir / Exportar PDF"** (o `Ctrl+P` / `Cmd+P`) para imprimirlo o guardarlo como PDF —
 útil para anexar a la entrega escrita o mostrar en la defensa.
 
-## 8. Funcionalidades "Próximamente"
+## 9. Funcionalidades "Próximamente"
 
 Al final de la página verás una tarjeta marcada como **Próximamente**: modelar la capacidad
 física máxima del centro de acopio (modelo M/M/c/K). Es una funcionalidad que el equipo
 identificó como valiosa pero que queda fuera del alcance de esta primera versión del MVP.
 
-## 9. Sobre los datos
+## 10. Sobre los datos
 
 Todos los valores por defecto son **datos simulados (dummy)**, construidos para ser
 técnicamente coherentes con un centro de acopio mediano en un escenario post-sísmico. No

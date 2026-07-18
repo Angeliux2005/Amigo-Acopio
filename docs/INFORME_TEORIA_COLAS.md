@@ -106,7 +106,17 @@ Estas fórmulas están implementadas en [`src/lib/queueing.ts`](../src/lib/queue
 validadas en [`src/lib/queueing.test.ts`](../src/lib/queueing.test.ts) contra el Ejemplo 18.9-2
 del material de clase (λ=17.5, μ=10 → c óptimo=4, con Ls≈1.842).
 
-## 6. Modelo de costos (optimización de recursos)
+## 6. Interpretación práctica de los resultados
+
+La herramienta no solo calcula métricas; también permite tomar decisiones operativas. En la práctica, los indicadores clave son:
+
+- **ρ cerca de 1**: el sistema está al límite. La cola crece rápidamente y cualquier aumento de demanda puede provocar un colapso.
+- **Lq y Wq altos**: indican que muchas familias esperan demasiado tiempo antes de ser atendidas.
+- **Ls alto**: significa que el centro está cargado de personas en espera y en proceso de atención simultáneamente.
+
+Por eso, la aplicación resalta cuando la situación está cerca de colapsar y recomienda cuántos puestos adicionales conviene habilitar. Esta lógica es especialmente útil en los primeros días post-desastre, cuando la demanda puede subir de forma abrupta.
+
+## 7. Modelo de costos (optimización de recursos)
 
 Para responder "¿cuántos puestos de entrega conviene tener activos?", se usa el modelo de
 costos:
@@ -126,7 +136,7 @@ El motor evalúa ETC(c) para c = ⌈λ/μ⌉ hasta un máximo configurable, y se
 minimiza el costo total esperado. Esto se implementa en `calculateCostTable` y `findOptimalC`
 (`src/lib/queueing.ts`).
 
-## 7. Sensibilidad y escalabilidad
+## 8. Sensibilidad y escalabilidad
 
 Además del modelo puntual, la aplicación:
 
@@ -136,7 +146,7 @@ Además del modelo puntual, la aplicación:
   ρ por debajo de un umbral de seguridad (85% por defecto), anticipando el punto en que el
   sistema debe escalar antes de colapsar.
 
-## 8. Datos utilizados (data dummy)
+## 9. Datos utilizados (data dummy)
 
 Los valores por defecto son simulados pero técnicamente coherentes:
 
@@ -154,7 +164,7 @@ Estos valores no provienen de un centro de acopio real; son datos de prueba defi
 representar de forma razonable el comportamiento del sistema, tal como permite el enunciado del
 caso de estudio.
 
-## 9. Persistencia de escenarios (SQLite en el navegador)
+## 10. Persistencia de escenarios (SQLite en el navegador)
 
 Para permitir guardar, comparar y exportar escenarios sin backend, la aplicación embebe
 **SQLite compilado a WebAssembly** (paquete `sql.js`) directamente en el navegador:
@@ -166,7 +176,7 @@ Para permitir guardar, comparar y exportar escenarios sin backend, la aplicació
 - No requiere servidor, conexión a internet, ni instalación adicional: es SQLite real, no un
   simulacro, ejecutándose vía WebAssembly.
 
-## 10. Limitaciones conocidas (alcance del MVP)
+## 11. Limitaciones conocidas (alcance del MVP)
 
 - No se modela capacidad física finita del centro (M/M/c/K) — queda marcado como
   "Próximamente".
@@ -176,3 +186,11 @@ Para permitir guardar, comparar y exportar escenarios sin backend, la aplicació
   dispositivos (se usa exportar/importar JSON como mecanismo manual de traspaso).
 - Los tiempos de servicio y llegada se asumen exponenciales/Poisson; en un despliegue real se
   recomendaría contrastar con datos observados en campo.
+
+## 12. Conclusión
+
+El modelo de colas implementado ofrece una forma simple, visual y operativa de comprender cómo se
+comporta un centro de acopio ante cambios en la demanda y en la capacidad de atención. Aunque se
+trata de un MVP con supuestos simplificados, permite apoyar decisiones rápidas de asignación de
+recursos, anticipar colapsos y comunicar de forma clara la necesidad de escalar el servicio en
+momentos críticos.
